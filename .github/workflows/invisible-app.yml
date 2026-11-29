@@ -1,0 +1,45 @@
+# Builds and tests INVISIBLE APP, and keeps a downloadable APK on the
+# "invisible-latest" release for every push to master.
+name: Invisible App
+
+on:
+  push:
+    branches: [master]
+    paths: ['invisible-app/**', '.github/workflows/invisible-app.yml']
+  pull_request:
+    paths: ['invisible-app/**', '.github/workflows/invisible-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: invisible-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - run: chmod +x gradlew
+      - name: Tests (unitaires + Robolectric)
+        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
+      - name: Compiler l'APK
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: invisible-apk
+          path: invisible-app/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+      - name: Mettre à jour la release « invisible-latest »
+        if: github.ref == 'refs/heads/master'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: invisible-latest
+          name: Invisible — dernier build
+          files: invisible-app/app/build/outputs/apk/release/*.apk
