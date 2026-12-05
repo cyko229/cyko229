@@ -147,6 +147,13 @@
         "id": "promo30_text",
         "label": "Sous-titre du bandeau produit",
         "default": "Remise automatique au panier · sans code"
+      },
+      {
+        "type": "number",
+        "id": "promo30_min",
+        "label": "Montant minimum (€) pour le message du panier",
+        "default": 200,
+        "info": "Doit correspondre au minimum de la réduction automatique."
       }
     ]
   }

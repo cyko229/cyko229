@@ -1,0 +1,25 @@
+{%- comment -%} Encart promo du panier (tiroir + page panier) {%- endcomment -%}
+{%- if settings.promo30_on -%}
+{%- liquid
+  assign p30_min = settings.promo30_min | default: 200 | times: 100
+  assign p30_done = false
+  for d in cart.cart_level_discount_applications
+    if d.type == 'automatic'
+      assign p30_done = true
+      assign p30_amount = d.total_allocated_amount
+    endif
+  endfor
+-%}
+<div class="fw-pcart{% if p30_done %} is-on{% endif %}">
+  <span class="fw-pcart-ico" aria-hidden="true">{% render 'fw-icon', name: 'flame', size: 18 %}</span>
+  <span class="fw-pcart-txt">
+    {%- if p30_done -%}
+      <b>{{ settings.promo30_value }} appliqué</b> · vous économisez <b>{{ p30_amount | money }}</b>
+    {%- elsif cart.currency.iso_code == 'EUR' and cart.items_subtotal_price < p30_min -%}
+      Plus que <b>{{ p30_min | minus: cart.items_subtotal_price | money }}</b> pour profiter de <b>{{ settings.promo30_value }}</b> sur toute la commande
+    {%- else -%}
+      <b>{{ settings.promo30_value }}</b> {{ settings.promo30_title | downcase }} · appliqué automatiquement
+    {%- endif -%}
+  </span>
+</div>
+{%- endif -%}

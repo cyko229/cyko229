@@ -1,0 +1,136 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="wrap">
+  <div class="pbanner">
+    {%- assign banner = section.settings.image | default: collection.image -%}
+    {%- if banner != blank -%}{{ banner | image_url: width: 1800 | image_tag: loading: 'eager', alt: banner.alt, widths: '800,1200,1800', sizes: '100vw' }}{%- endif -%}
+    <div class="pbanner-in">
+      <nav class="crumbs light" aria-label="Fil d'Ariane"><a href="{{ routes.root_url }}">Accueil</a> / <span>{{ collection.title }}</span></nav>
+      <h1 class="h-display h-lg">{% if section.settings.title != blank and collection.handle == section.settings.title_handle %}{% render 'fw-h', text: section.settings.title %}{% else %}{{ collection.title }}{% endif %}</h1>
+      <p>{% if collection.description != blank %}{{ collection.description | strip_html }}{% else %}{{ section.settings.text }}{% endif %}</p>
+    </div>
+  </div>
+  <section style="padding:48px 0 100px">
+    <div class="shop">
+      <aside class="filters" aria-label="Filtres">
+        {%- if collection.filters.size > 0 -%}
+          <form data-fw-filters>
+            {%- for filter in collection.filters -%}
+              <div>
+                <h6>{{ filter.label }}</h6>
+                {%- case filter.type -%}
+                  {%- when 'price_range' -%}
+                    <div class="fw-price-range">
+                      <label><span class="visually-hidden">Dès</span><input class="input" type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" placeholder="0" min="0"></label>
+                      <span>–</span>
+                      <label><span class="visually-hidden">Pour</span><input class="input" type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" min="0"></label>
+                    </div>
+                  {%- else -%}
+                    {%- for value in filter.values -%}
+                      <label class="check"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>{{ value.label }}<em>{{ value.count }}</em></label>
+                    {%- endfor -%}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+            {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+            <a href="{{ collection.url }}" style="font-size:13px;text-decoration:underline;color:#6B5646">Tout effacer</a>
+          </form>
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'tag_group' -%}
+              <div {{ block.shopify_attributes }}>
+                <h6>{{ block.settings.title }}</h6>
+                {%- assign pairs = block.settings.tags | newline_to_br | split: '<br />' -%}
+                {%- for pair in pairs -%}
+                  {%- assign kv = pair | strip | split: '=' -%}
+                  {%- if kv[0] != blank -%}
+                    {%- assign c = 0 -%}
+                    {%- for p in collection.all_products -%}{%- if p.tags contains kv[0] -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor -%}
+                    <a class="check" href="{% if current_tags contains kv[0] %}{{ collection.url }}{% else %}{{ collection.url }}/{{ kv[0] | handle }}{% endif %}"><input type="checkbox" tabindex="-1" aria-hidden="true"{% if current_tags contains kv[0] %} checked{% endif %}>{{ kv[1] }}<em>{{ c }}</em></a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if section.settings.help_title != blank -%}
+        <div style="background:#170D07;color:#fff;border-radius:16px;padding:18px">
+          <b style="font-family:'Bricolage Grotesque',sans-serif;font-size:18px;display:block;margin-bottom:6px">{{ section.settings.help_title }}</b>
+          <span style="font-size:13px;color:#E6D6C6;line-height:1.5;display:block;margin-bottom:12px">{{ section.settings.help_text }}</span>
+          <a href="{{ section.settings.help_link | default: '/pages/nous-contacter' }}" style="color:#F2B23A;font-weight:700;font-size:14px">{{ section.settings.help_cta }} →</a>
+        </div>
+        {%- endif -%}
+      </aside>
+      <div>
+        <div class="toolbar">
+          <div class="pills" aria-label="Catégories">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'pill' -%}
+                {%- assign bc = block.settings.collection -%}
+                <a class="pill{% if bc.handle == collection.handle %} on{% endif %}" href="{{ bc.url }}" {{ block.shopify_attributes }}>{{ block.settings.label | default: bc.title }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:14px;color:#6B5646">{{ collection.products_count }} produit{% if collection.products_count > 1 %}s{% endif %}</span>
+            <label for="fw-sort" class="visually-hidden">Trier par</label>
+            <select id="fw-sort" class="select" data-fw-sort>
+              {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+              {%- for option in collection.sort_options -%}
+                {%- if option.value == 'best-selling' or option.value == 'price-ascending' or option.value == 'price-descending' or option.value == 'title-ascending' or option.value == 'created-descending' -%}
+                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{% case option.value %}{% when 'best-selling' %}Meilleures ventes{% when 'price-ascending' %}Prix croissant{% when 'price-descending' %}Prix décroissant{% when 'title-ascending' %}A–Z{% else %}Nouveautés{% endcase %}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+        {% render 'fw-promo-braise', wide: true %}
+        <div class="prod-grid">
+          {%- for product in collection.products -%}
+            {% render 'fw-product-card', product: product %}
+          {%- else -%}
+            <p style="grid-column:1/-1;color:#6B5646">Aucun produit ne correspond à ces filtres. <a href="{{ collection.url }}" style="text-decoration:underline">Effacer les filtres</a></p>
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+        <nav class="pager" aria-label="Pagination">
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}<a class="pill" href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<span class="pill on" aria-current="page">{{ part.title }}</span>{%- else -%}<span class="pill">{{ part.title }}</span>{%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}<a class="pill" href="{{ paginate.next.url }}" aria-label="Page suivante">→</a>{%- endif -%}
+        </nav>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+{%- endpaginate -%}
+{%- if section.settings.band != blank -%}
+{%- assign words = section.settings.band | split: ',' -%}
+<div class="band dark" aria-hidden="true"><div class="band-track">{%- for i in (1..4) -%}{%- for w in words -%}<span class="band-item">{{ w | strip }}</span>{%- endfor -%}{%- endfor -%}</div></div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Shop grid",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner image" },
+    { "type": "text", "id": "title_handle", "label": "Custom title for collection handle", "default": "boutique" },
+    { "type": "text", "id": "title", "label": "Custom title", "default": "La [boutique] du bon feu" },
+    { "type": "textarea", "id": "text", "label": "Fallback text", "default": "Bûches de feuillus, bois densifié, petit bois et packs : tout pour un hiver au chaud, livré gratuitement." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 9 },
+    { "type": "text", "id": "help_title", "label": "Help box title", "default": "Besoin d'un conseil ?" },
+    { "type": "text", "id": "help_text", "label": "Help box text", "default": "Nous vous aidons à choisir la bonne longueur et la bonne quantité." },
+    { "type": "text", "id": "help_cta", "label": "Help box link text", "default": "Parler à un expert" },
+    { "type": "url", "id": "help_link", "label": "Help box link" },
+    { "type": "textarea", "id": "band", "label": "Bottom band words", "default": "Séché au séchoir, Livraison offerte, Bois régional, Humidité < 15 %, Classe A1, Paiement en 3x" }
+  ],
+  "blocks": [
+    { "type": "pill", "name": "Category pill", "settings": [
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "text", "id": "label", "label": "Label" } ] },
+    { "type": "tag_group", "name": "Tag filter group", "settings": [
+      { "type": "paragraph", "content": "Used when Search & Discovery filters are not set up." },
+      { "type": "text", "id": "title", "label": "Title", "default": "Longueur" },
+      { "type": "textarea", "id": "tags", "label": "Tags (tag=Label, one per line)" } ] }
+  ]
+}
+{% endschema %}

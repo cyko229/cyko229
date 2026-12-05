@@ -1,0 +1,54 @@
+<div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{{ routes.root_url }}">Accueil</a>/<a href="{{ settings.shop_url }}">Boutique</a>/<b>{{ collection.title }}</b></nav>
+  <section class="cat-hero">
+    <div>
+      <span class="eyebrow">{{ section.settings.eyebrow }} · {{ collection.all_products_count }} produits</span>
+      <h1 class="h-display h-xl" style="margin:20px 0 18px">{% render 'fw-h', text: section.settings.title %}</h1>
+      <p class="lead" style="max-width:520px">{{ section.settings.text }}</p>
+      <div class="pills" style="margin-top:26px">
+        <a class="pill{% if current_tags == blank %} on{% endif %}" href="{{ collection.url }}#fw-grid">Tout</a>
+        {%- assign pairs = section.settings.lengths | split: ',' -%}
+        {%- for p in pairs -%}{%- assign kv = p | split: '=' -%}{%- assign tag = kv[0] | strip -%}<a class="pill{% if current_tags contains tag %} on{% endif %}" href="{{ collection.url }}/{{ tag | handle }}#fw-grid">{{ kv[1] | strip }}</a>{%- endfor -%}
+      </div>
+      <div class="tp" style="margin-top:28px">{% render 'fw-tp-badge', size: 'sm' %}<span style="font-size:15px;font-weight:600">{{ section.settings.tp_text }}</span></div>
+    </div>
+    <div class="cat-hero-img">{%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1200 | image_tag: class: 'bgp', loading: 'eager', alt: section.settings.image.alt, widths: '600,900,1200', sizes: '(max-width: 900px) 100vw, 50vw' }}{%- endif -%}</div>
+  </section>
+</div>
+<section style="padding-bottom:100px" id="fw-grid">
+  <div class="wrap">
+    <div class="toolbar">
+      <h2 class="h-display h-md">{% if current_tags != blank %}{{ collection.title }} · {{ current_tags.first | split: ':' | last | capitalize }}{% else %}{{ section.settings.grid_title }}{% endif %}</h2>
+      <label for="fw-sort-c" class="visually-hidden">Trier par</label>
+      <select id="fw-sort-c" class="select" data-fw-sort>
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        <option value="best-selling"{% if sort_by == 'best-selling' %} selected{% endif %}>Meilleures ventes</option>
+        <option value="price-ascending"{% if sort_by == 'price-ascending' %} selected{% endif %}>Prix croissant</option>
+        <option value="price-descending"{% if sort_by == 'price-descending' %} selected{% endif %}>Prix décroissant</option>
+      </select>
+    </div>
+    {% render 'fw-promo-braise', wide: true %}
+    <div class="prod-row">
+      {%- for product in collection.products limit: section.settings.limit -%}
+        {% render 'fw-product-card', product: product %}
+      {%- else -%}
+        <p style="color:#6B5646">Pas encore de bûches dans cette longueur. <a href="{{ collection.url }}" style="text-decoration:underline">Voir toutes les longueurs</a></p>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Category hero & grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Catégorie" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Bûches de [feuillus]" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Chêne, hêtre et charme : les feuillus les plus denses, pour une chaleur puissante et des braises durables. Séchés au séchoir sous 15 % d'humidité, prêts à brûler dès la livraison." },
+    { "type": "text", "id": "lengths", "label": "Filter pills (tag=Label, comma separated)", "default": "livraison:vrac=En vrac,livraison:palette=Sur palette,essence:melange=Mélange de feuillus,essence:hetre=100 % hêtre,sec:sechoir=Séché au séchoir" },
+    { "type": "text", "id": "tp_text", "label": "Trustpilot text", "default": "4,9/5 sur 3 056 avis" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "grid_title", "label": "Grid title", "default": "Nos bûches les plus vendues" },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 4, "max": 12, "step": 4, "default": 8 }
+  ]
+}
+{% endschema %}

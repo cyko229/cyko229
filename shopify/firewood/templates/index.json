@@ -1,0 +1,633 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "fw-hero",
+      "settings": {
+        "tp_count": "Avis clients",
+        "title": "Le bois de chauffage pour votre [foyer].",
+        "text": "Découvrez nos bûches, bois densifié, granulés et autres combustibles pour le chauffage. Consultez les fiches produits pour les caractéristiques de chaque offre.",
+        "btn1": "Découvrir nos bûches",
+        "btn1_link": "shopify://products/3-steres-de-buches-30cm-vrac-1-98m3-chene-hetre-charme",
+        "btn2": "Voir nos combustibles",
+        "btn2_link": "shopify://collections/boutique",
+        "image": "shopify://shop_images/fw-buches-empilees.jpg",
+        "seal_top": "Bois de",
+        "seal_main": "CHAUFFAGE",
+        "seal_bottom": "Pour votre foyer",
+        "species_title": "Essences du mélange",
+        "species_1": "Chêne",
+        "species_2": "Hêtre",
+        "species_3": "Charme",
+        "product": "3-steres-de-buches-30cm-vrac-1-98m3-chene-hetre-charme",
+        "mini_title": "3 stères · 30 cm",
+        "mini_sub": "Vrac · 1,98 m³"
+      }
+    },
+    "band": {
+      "type": "fw-band",
+      "settings": {
+        "words": "Bûches de bois, Bois densifié, Granulés et pellets, Charbon et briquettes, Grumes et accessoires de chauffage"
+      }
+    },
+    "categories": {
+      "type": "fw-categories",
+      "blocks": {
+        "cat_1": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/fw-buches-empilees.jpg",
+            "title": "Bûches de bois",
+            "sub": "Pour poêles, inserts et cheminées",
+            "link": "shopify://collections/buches-de-bois"
+          }
+        },
+        "cat_2": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/fw-flamme.jpg",
+            "title": "Bois densifié",
+            "sub": "Bûches densifiées pour le chauffage",
+            "link": "shopify://collections/bois-densifie"
+          }
+        },
+        "cat_3": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/fw-interieur-chalet.jpg",
+            "title": "Granulés & pellets",
+            "sub": "Granulés pour appareils adaptés",
+            "link": "shopify://collections/granules-pellets"
+          }
+        },
+        "cat_4": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/fw-bokeh-chaud.jpg",
+            "title": "Charbon & briquettes",
+            "sub": "Combustibles pour le chauffage",
+            "link": "shopify://collections/charbon-briquettes"
+          }
+        },
+        "cat_5": {
+          "type": "cat",
+          "settings": {
+            "image": "shopify://shop_images/fw-noel-cadeaux.jpg",
+            "title": "Sélection de Noël",
+            "sub": "Voir les produits proposés",
+            "link": "shopify://pages/noel"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5"
+      ],
+      "settings": {
+        "title": "Choisissez votre [combustible]",
+        "text": "Bûches, bois densifié, granulés, charbon et briquettes : découvrez les combustibles proposés pour votre chauffage."
+      }
+    },
+    "bestsellers": {
+      "type": "fw-product-slider",
+      "settings": {
+        "title": "Nos [meilleures ventes]",
+        "collection": "meilleures-ventes",
+        "limit": 8,
+        "no_top": true
+      }
+    },
+    "about": {
+      "type": "fw-about-pillars",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Une sélection pour le chauffage",
+            "text": "Parcourez les différentes catégories de combustibles et choisissez selon votre appareil et vos besoins."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Des combustibles variés",
+            "text": "Bûches, bois densifié, granulés, charbon et briquettes sont présentés dans notre boutique."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Choisir selon votre appareil",
+            "text": "Consultez les caractéristiques indiquées sur chaque fiche produit avant de choisir votre combustible."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/fw-foret-feuillus-soleil.jpg",
+        "badge": "100%",
+        "badge_sub": "bois régional",
+        "eyebrow": "Notre engagement",
+        "title": "De la forêt à votre [foyer]",
+        "text": "Firerwood propose des combustibles et des produits pour le chauffage au bois. Découvrez notre sélection de bûches, bois densifié, granulés, charbon, briquettes, grumes et accessoires.",
+        "btn": "Découvrir Firerwood",
+        "btn_link": "shopify://pages/notre-histoire"
+      }
+    },
+    "duo": {
+      "type": "fw-duo",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/fw-foret-vallee-brume.jpg",
+            "eyebrow": "Firerwood",
+            "title": "Des combustibles pour votre [chauffage]",
+            "text": "Découvrez notre sélection de bûches, bois densifié, granulés, charbon, briquettes et grumes.",
+            "btn": "Voir la sélection",
+            "link": "shopify://pages/notre-histoire",
+            "style": "ghost"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/fw-buches-empilees.jpg",
+            "eyebrow": "Bûches et bois de chauffage",
+            "title": "Choisissez le bois adapté à votre [foyer]",
+            "text": "Comparez les formats et caractéristiques indiqués sur les fiches produits pour trouver le combustible adapté à votre appareil.",
+            "btn": "Visiter la boutique",
+            "link": "shopify://collections/boutique",
+            "style": "orange"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {}
+    },
+    "dry": {
+      "type": "fw-dry",
+      "blocks": {
+        "kpi_1": {
+          "type": "kpi",
+          "settings": {
+            "value": "≈ 4 kWh",
+            "label": "par kg de bois à 15 % d'humidité"
+          }
+        },
+        "kpi_2": {
+          "type": "kpi",
+          "settings": {
+            "value": "≈ 2 kWh",
+            "label": "par kg de bois vert à 50 %"
+          }
+        },
+        "kpi_3": {
+          "type": "kpi",
+          "settings": {
+            "value": "≤ 23%",
+            "label": "seuil légal « prêt à l'emploi »"
+          }
+        },
+        "meter_4": {
+          "type": "meter",
+          "settings": {
+            "label": "Firerwood",
+            "width": 15,
+            "color": "#f2b23a",
+            "value": "Bois de chauffage",
+            "highlight": true
+          }
+        },
+        "meter_5": {
+          "type": "meter",
+          "settings": {
+            "label": "Bois densifié",
+            "width": 25,
+            "color": "#d46a2a",
+            "value": "Combustible",
+            "highlight": false
+          }
+        },
+        "meter_6": {
+          "type": "meter",
+          "settings": {
+            "label": "Granulés et pellets",
+            "width": 35,
+            "color": "#b8521b",
+            "value": "Combustible",
+            "highlight": false
+          }
+        },
+        "meter_7": {
+          "type": "meter",
+          "settings": {
+            "label": "Charbon et briquettes",
+            "width": 50,
+            "color": "#8a4a1f",
+            "value": "Combustible",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "kpi_1",
+        "kpi_2",
+        "kpi_3",
+        "meter_4",
+        "meter_5",
+        "meter_6",
+        "meter_7"
+      ],
+      "settings": {
+        "eyebrow": "Le chauffage au bois",
+        "title": "Bien choisir son bois de [chauffage]",
+        "text": "Le type de combustible, son format et ses caractéristiques comptent dans le choix d'un produit adapté à votre appareil. Consultez les informations indiquées sur chaque fiche produit.",
+        "note": "Les caractéristiques et conditions propres à chaque produit sont indiquées sur sa fiche. Vérifiez-les avant votre achat."
+      }
+    },
+    "xmas": {
+      "type": "fw-xmas-banner",
+      "settings": {
+        "eyebrow": "Firerwood · Sélection de Noël",
+        "title": "Pour Noël, pensez au [chauffage]",
+        "text": "Découvrez les produits de chauffage proposés dans notre sélection de Noël. Consultez chaque fiche pour connaître ses caractéristiques et conditions.",
+        "tags": "Bûches et combustibles, Bois pour le chauffage, Sélection Firerwood",
+        "btn": "Découvrir la sélection",
+        "btn_link": "shopify://pages/noel",
+        "image": "shopify://shop_images/fw-noel-chaussettes-cheminee.jpg",
+        "seal_top": "Sélection",
+        "seal": "FIRERWOOD",
+        "seal_bottom": "Pour Noël",
+        "gift_product": "panier-a-buches-en-feutre",
+        "gift_image": "shopify://shop_images/fw-noel-cadeaux.jpg"
+      }
+    },
+    "testimonials": {
+      "type": "fw-testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Julie M.",
+            "meta": "Lyon · il y a 2 jours",
+            "title": "Un bois vraiment sec",
+            "quote": "Les bûches s'allument en deux minutes et ne fument pas. Rien à voir avec ce qu'on achetait en bord de route.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "Thomas R.",
+            "meta": "Annecy · il y a 4 jours",
+            "title": "Livraison au top",
+            "quote": "Livré pile le jour annoncé, le chauffeur a même déposé au plus près de l'abri. Bois propre, calibré, pas d'écorce qui s'effrite.",
+            "product": "2 palettes de bûches 40 cm",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "name": "Camille D.",
+            "meta": "Nantes · il y a 1 semaine",
+            "title": "Mon poêle n'a jamais aussi bien chauffé",
+            "quote": "J'ai vérifié à l'humidimètre : 12 %. La vitre de l'insert reste propre toute la soirée.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "name": "Antoine L.",
+            "meta": "Strasbourg · il y a 1 semaine",
+            "title": "Rapport qualité-prix imbattable",
+            "quote": "J'ai comparé avec trois fournisseurs locaux : moins cher livré et bien plus sec. Je recommande les yeux fermés.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "name": "Sarah P.",
+            "meta": "Bordeaux · il y a 2 semaines",
+            "title": "Parfait pour la cheminée",
+            "quote": "Les bûches de 50 cm sont parfaites pour notre foyer ouvert, belles flammes, très peu de cendres le matin.",
+            "product": "3 stères 50 cm – cheminée ouverte",
+            "image": "shopify://shop_images/fw-flamme.jpg"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "name": "Nicolas B.",
+            "meta": "Lille · il y a 2 semaines",
+            "title": "Service client réactif",
+            "quote": "Une question sur la bonne longueur pour mon insert : réponse en moins d'une heure, conseil au top. Commandé dans la foulée.",
+            "product": "2 palettes de bûches 40 cm",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "name": "Élodie G.",
+            "meta": "Grenoble · il y a 3 semaines",
+            "title": "Les bûches densifiées, une révélation",
+            "quote": "Une chaleur intense et durable, et elles se stockent sans prendre de place au garage. On a divisé notre consommation par deux.",
+            "product": "Bûches densifiées – palette de 960 kg",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "name": "Marc V.",
+            "meta": "Dijon · il y a 3 semaines",
+            "title": "Deuxième commande",
+            "quote": "Déjà cliente l'an dernier, même qualité cette année. Les bûches sont régulières et très faciles à empiler.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "name": "Inès K.",
+            "meta": "Toulouse · il y a 1 mois",
+            "title": "Le paiement en 3x, c'est pratique",
+            "quote": "Payer en trois fois m'a permis de faire le stock pour tout l'hiver d'un coup. Très bon bois.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_10": {
+          "type": "review",
+          "settings": {
+            "name": "Pierre-Yves T.",
+            "meta": "Rennes · il y a 1 mois",
+            "title": "Un bois d'origine responsable, ça compte",
+            "quote": "Savoir que le bois vient de forêts gérées durablement comptait pour nous. Et il chauffe vraiment bien.",
+            "product": "2 palettes de bûches 40 cm",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        },
+        "review_11": {
+          "type": "review",
+          "settings": {
+            "name": "Laura F.",
+            "meta": "Metz · il y a 3 jours",
+            "title": "Le cadeau de Noël parfait",
+            "quote": "Offert le Pack Noël à mes parents : ils ont adoré les allume-feux et le petit bois inclus. Joli emballage.",
+            "product": "Bûches de 33 cm sur palette",
+            "image": "shopify://shop_images/fw-noel-cadeaux.jpg"
+          }
+        },
+        "review_12": {
+          "type": "review",
+          "settings": {
+            "name": "Hugo S.",
+            "meta": "Clermont · il y a 5 jours",
+            "title": "Zéro fumée",
+            "quote": "Enfin un bois qui ne noircit pas la vitre. On sent la différence dès le premier feu.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_13": {
+          "type": "review",
+          "settings": {
+            "name": "Manon C.",
+            "meta": "Tours · il y a 1 semaine",
+            "title": "Le petit bois indispensable",
+            "quote": "Le sac de petit bois est très sec, il s'allume en un éclair même par grand froid.",
+            "product": "Granulés de bois – palette",
+            "image": "shopify://shop_images/fw-flamme.jpg"
+          }
+        },
+        "review_14": {
+          "type": "review",
+          "settings": {
+            "name": "Julien A.",
+            "meta": "Besançon · il y a 1 semaine",
+            "title": "Commande simple et rapide",
+            "quote": "Site clair, livraison confirmée par SMS. Rien à redire.",
+            "product": "2 palettes de bûches 40 cm",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        },
+        "review_15": {
+          "type": "review",
+          "settings": {
+            "name": "Sophie N.",
+            "meta": "Reims · il y a 2 semaines",
+            "title": "Des bûches bien calibrées",
+            "quote": "Toutes les bûches font la même taille, elles rentrent parfaitement dans notre poêle de 35 cm.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_16": {
+          "type": "review",
+          "settings": {
+            "name": "David E.",
+            "meta": "Montpellier · il y a 2 semaines",
+            "title": "Combustion excellente",
+            "quote": "Le chêne tient ses braises toute la nuit, le hêtre démarre vite : le mélange est très bien pensé.",
+            "product": "3 stères 30 cm – Chêne / Hêtre / Charme",
+            "image": "shopify://shop_images/fw-produit-buches-detourees.png"
+          }
+        },
+        "review_17": {
+          "type": "review",
+          "settings": {
+            "name": "Claire O.",
+            "meta": "Limoges · il y a 3 semaines",
+            "title": "Chauffeur adorable",
+            "quote": "Livraison dans une rue étroite, le chauffeur a été vraiment arrangeant. Le bois correspond à la description.",
+            "product": "3 stères 50 cm – cheminée ouverte",
+            "image": "shopify://shop_images/fw-flamme.jpg"
+          }
+        },
+        "review_18": {
+          "type": "review",
+          "settings": {
+            "name": "Romain H.",
+            "meta": "Chambéry · il y a 3 semaines",
+            "title": "Je ne change plus",
+            "quote": "Troisième hiver avec Firerwood. Qualité constante, prix honnête, service impeccable.",
+            "product": "Bûches densifiées – palette de 960 kg",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        },
+        "review_19": {
+          "type": "review",
+          "settings": {
+            "name": "Aurélie J.",
+            "meta": "Caen · il y a 1 mois",
+            "title": "Soirées cosy garanties",
+            "quote": "Belles flammes, odeur agréable, peu de cendres. Nos soirées d'hiver ont une tout autre saveur.",
+            "product": "Bûches de 33 cm sur palette",
+            "image": "shopify://shop_images/fw-noel-cadeaux.jpg"
+          }
+        },
+        "review_20": {
+          "type": "review",
+          "settings": {
+            "name": "Benoît Z.",
+            "meta": "Angers · il y a 1 mois",
+            "title": "Bien emballé, bien livré",
+            "quote": "Palette propre et filmée, pas une bûche abîmée. Je recommande à mes voisins sans hésiter.",
+            "product": "2 palettes de bûches 40 cm",
+            "image": "shopify://shop_images/fw-buches-empilees.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9",
+        "review_10",
+        "review_11",
+        "review_12",
+        "review_13",
+        "review_14",
+        "review_15",
+        "review_16",
+        "review_17",
+        "review_18",
+        "review_19",
+        "review_20"
+      ],
+      "settings": {
+        "bg": "shopify://shop_images/fw-buches-empilees.jpg",
+        "tp_count": "Avis clients",
+        "title": "Le chauffage au bois avec [Firerwood]",
+        "text": "Découvrez les avis affichés par les clients sur leurs achats.",
+        "score": "4.9",
+        "score_label": "Excellent",
+        "count": "3 056 avis",
+        "bars": "91,6,2,0,0",
+        "btn1": "Commander mon bois",
+        "btn1_link": "",
+        "btn2": "Lire tous les avis",
+        "btn2_link": ""
+      }
+    },
+    "faq": {
+      "type": "fw-faq",
+      "blocks": {
+        "q_1": {
+          "type": "q",
+          "settings": {
+            "q": "Quelle longueur de bûche choisir ?",
+            "a": "<p>Mesurez la profondeur de votre foyer et retirez 5 à 10 cm. Un poêle classique prend des bûches de 25 à 33 cm, une cheminée ouverte de 40 à 50 cm.</p>"
+          }
+        },
+        "q_2": {
+          "type": "q",
+          "settings": {
+            "q": "Combien de stères pour un hiver ?",
+            "a": "<p>En chauffage d'appoint, comptez 3 à 5 stères. En chauffage principal pour une maison de 100 m², prévoyez 8 à 10 stères selon l'isolation.</p>"
+          }
+        },
+        "q_3": {
+          "type": "q",
+          "settings": {
+            "q": "Quelle différence entre un stère et un m³ ?",
+            "a": "<p>Un stère correspond à 1 m³ de bûches d'un mètre bien empilées. Recoupées en 30 cm et livrées en vrac, elles occupent environ 0,66 m³ par stère.</p>"
+          }
+        },
+        "q_4": {
+          "type": "q",
+          "settings": {
+            "q": "Comment se passe la livraison ?",
+            "a": "<p>La date estimée est indiquée sur la fiche produit. Le chauffeur vous appelle la veille et dépose le bois au plus près de votre entrée accessible en camion.</p>"
+          }
+        },
+        "q_5": {
+          "type": "q",
+          "settings": {
+            "q": "Puis-je payer en plusieurs fois ?",
+            "a": "<p>Oui, le paiement en plusieurs fois est proposé au moment du paiement lorsqu'il est disponible dans votre pays.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5"
+      ],
+      "settings": {
+        "eyebrow": "Besoin d'aide ?",
+        "title": "Tout savoir avant de [commander]",
+        "text": "Consultez les informations des fiches produits ou contactez notre équipe pour toute question.",
+        "btn": "Nous contacter",
+        "btn_link": "shopify://pages/nous-contacter"
+      }
+    },
+    "newsletter": {
+      "type": "fw-newsletter",
+      "settings": {
+        "title": "Les actualités [Firerwood]",
+        "text": "Recevez des informations sur nos produits de chauffage et les actualités de Firerwood.",
+        "btn": "Je m'inscris",
+        "success": "Merci pour votre inscription."
+      }
+    },
+    "promo30": {
+      "type": "fw-promo-banner",
+      "settings": {
+        "image": "shopify://shop_images/7f65e81dd74446f334e8d252d6e7e6b1.jpg",
+        "eyebrow": "Offre d'hiver",
+        "title": "Sur toute votre commande dès [200 €]",
+        "text": "Bûches, granulés, accessoires : tout compte. La remise s'applique automatiquement au panier, sans code.",
+        "btn": "J'en profite"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "band",
+    "categories",
+    "promo30",
+    "bestsellers",
+    "about",
+    "duo",
+    "dry",
+    "xmas",
+    "testimonials",
+    "faq",
+    "newsletter"
+  ]
+}

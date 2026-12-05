@@ -1,6 +1,6 @@
 {%- comment -%} Bandeau promo (réglages : Paramètres du thème > Promo −30 %) {%- endcomment -%}
 {%- if settings.promo30_on -%}
-<div class="fw-braise">
+<div class="fw-braise{% if wide %} is-wide{% endif %}">
   <span class="fw-braise-ico" aria-hidden="true">{% render 'fw-icon', name: 'flame', size: 20 %}</span>
   <div class="fw-braise-txt">
     <strong>{{ settings.promo30_title }}</strong>
