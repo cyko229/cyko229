@@ -1,0 +1,230 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  unless product.selected_variant
+    for var in product.variants
+      if var.title contains '3 stères' and var.title contains '30 cm'
+        assign current = var
+        break
+      endif
+    endfor
+  endunless
+  assign reviews = product.metafields.custom.reviews.value
+  assign card_title = product.metafields.custom.card_title.value | default: product.title
+  assign coll = collection | default: product.collections.first
+  assign sale = 0
+  if current.compare_at_price > current.price
+    assign sale = current.compare_at_price | minus: current.price | times: 100 | divided_by: current.compare_at_price
+  endif
+  assign subs_map = section.settings.qty_subs | newline_to_br | split: '<br />'
+-%}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{{ routes.root_url }}">Accueil</a>/<a href="{{ routes.all_products_collection_url }}">Boutique</a>{% if coll and coll.handle != 'all' and coll.handle != 'boutique' %}/<a href="{{ coll.url }}">{{ coll.title }}</a>{% endif %}/<b>{{ card_title }}</b></nav>
+  <section class="pdp" data-fw-product data-section="{{ section.id }}">
+    <div class="gallery">
+      <div class="thumbs">
+        {%- for media in product.media limit: 6 -%}
+          <button type="button" class="thumb{% if forloop.first %} on{% endif %}" data-fw-thumb="{{ media.preview_image | image_url: width: 1200 }}" data-alt="{{ media.alt | escape }}" aria-label="Afficher l’image {{ forloop.index }}">{{ media.preview_image | image_url: width: 180 | image_tag: alt: '', loading: 'lazy' }}</button>
+        {%- endfor -%}
+      </div>
+      <div class="main-img bg-cream">
+        {%- if sale > 0 and section.settings.badge_suffix != blank -%}<span class="badge-sale" data-fw-badge>-{{ sale }}% · {{ section.settings.badge_suffix }}</span>{%- endif -%}
+        {%- if product.featured_media -%}
+          {{ product.featured_media.preview_image | image_url: width: 1200 | image_tag: class: 'photo', loading: 'eager', fetchpriority: 'high', alt: product.featured_media.alt | default: product.title, data-fw-main: '', widths: '600,900,1200', sizes: '(max-width: 900px) 100vw, 50vw' }}
+        {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'photo' }}{%- endif -%}
+      </div>
+    </div>
+    <div class="buy">
+      <div class="tp">
+        {% render 'fw-stars', size: 'sm' %}
+        {%- if reviews -%}<b style="font-size:14px">{% render 'fw-num', n: reviews %} avis</b><span style="font-size:14px;color:#6B5646">·</span>{%- endif -%}
+        <span class="tp-logo">Trustpilot</span>
+      </div>
+      <h1 class="h-display" style="font-size:clamp(30px,3vw,42px)">{{ product.title }}</h1>
+      <div class="pricing"><span class="now" data-fw-price>{{ current.price | money }}</span><s data-fw-compare>{% if current.compare_at_price > current.price %}{{ current.compare_at_price | money }}{% endif %}</s><span class="off" data-fw-off{% if sale == 0 %} hidden{% endif %}>-{{ sale }}%</span></div>
+      <div class="unit"><span data-fw-unit></span>{{ section.settings.unit_text }}</div>
+      {%- if section.settings.stock_text != blank -%}<div class="stock"><i></i>{{ section.settings.stock_text }}</div>{%- endif -%}
+
+      {%- if section.settings.promo_show -%}
+      <style>
+        .fw-p30{position:relative;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:18px 0 8px;padding:18px 20px;border:2px dashed #B8521B;background:#FFF4EC;border-radius:22px}
+        .fw-p30-seal{width:86px;height:86px;border-radius:50%;background:var(--orange,#B8521B);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 14px 28px -12px rgba(23,13,7,.55);flex:none}
+        .fw-p30-seal b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:27px;line-height:.95;letter-spacing:-.02em}
+        .fw-p30-seal small{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;color:var(--yellow,#F2B23A)}
+        .fw-p30-body{min-width:0}
+        .fw-p30-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;line-height:1.15;letter-spacing:-.01em;color:var(--ink,#170D07);margin:0 0 4px}
+        .fw-p30-title em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:#B8521B}
+        .fw-p30-text{font-size:13.5px;line-height:1.5;color:#6B5646;margin:0}
+        .fw-p30-bar{height:8px;border-radius:8px;background:#EADCC8;overflow:hidden;margin:12px 0 6px}
+        .fw-p30-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#F2B23A,#B8521B);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+        .fw-p30-status{font-size:13px;color:var(--ink,#170D07);margin:0}
+        .fw-p30-status b{color:#B8521B}
+        .fw-p30.is-done{background:#170D07;border-style:solid;border-color:#170D07}
+        .fw-p30.is-done .fw-p30-title{color:#fff}
+        .fw-p30.is-done .fw-p30-title em{color:#F2B23A}
+        .fw-p30.is-done .fw-p30-text,.fw-p30.is-done .fw-p30-status{color:#E6D6C6}
+        .fw-p30.is-done .fw-p30-status b{color:#F2B23A}
+        .fw-p30.is-done .fw-p30-bar{background:rgba(255,255,255,.14)}
+        .fw-p30.is-done .fw-p30-seal{background:#F2B23A;color:#170D07}
+        .fw-p30.is-done .fw-p30-seal small{color:#170D07}
+        @media (max-width:600px){.fw-p30{gap:14px;padding:16px}.fw-p30-seal{width:70px;height:70px}.fw-p30-seal b{font-size:22px}.fw-p30-seal small{font-size:8px}.fw-p30-title{font-size:17px}}
+        @media (prefers-reduced-motion:reduce){.fw-p30-bar i{transition:none}}
+      </style>
+      <div class="fw-p30" data-fw-p30 data-min="{{ section.settings.promo_min | times: 100 }}" data-pct="{{ section.settings.promo_percent }}" data-left="{{ section.settings.promo_left | escape }}" data-done="{{ section.settings.promo_done | escape }}">
+        <div class="fw-p30-seal" aria-hidden="true"><b>{{ section.settings.promo_seal }}</b><small>{{ section.settings.promo_seal_sub }}</small></div>
+        <div class="fw-p30-body">
+          <p class="fw-p30-title">{{ section.settings.promo_title }}</p>
+          {%- if section.settings.promo_text != blank -%}<p class="fw-p30-text">{{ section.settings.promo_text }}</p>{%- endif -%}
+          {%- if cart.currency.iso_code == 'EUR' -%}
+            <div class="fw-p30-bar" aria-hidden="true"><i data-fw-p30-bar></i></div>
+            <p class="fw-p30-status" data-fw-p30-status aria-live="polite"></p>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- endif -%}
+      <ul class="ticks" data-fw-ticks>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tick' -%}
+            {%- if block.settings.tag == blank or product.tags contains block.settings.tag -%}
+              {%- assign t = block.settings.text -%}{%- for o in product.options -%}{%- assign tok = '{' | append: o | append: '}' -%}{%- assign t = t | replace: tok, current.options[forloop.index0] -%}{%- endfor -%}
+              {%- unless t contains '{' -%}<li {{ block.shopify_attributes }}><span data-fw-tpl="{{ block.settings.text | escape }}">{{ t }}</span></li>{%- endunless -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      <form method="post" action="{{ routes.cart_add_url }}" data-fw-add data-fw-pdp-form>
+        <input type="hidden" name="id" value="{{ current.id }}" data-fw-variant-id>
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- if option.values.size > 1 -%}
+              {%- if forloop.first and option.name == 'Quantité' -%}
+                <div class="opt-label"><span>{{ option.name }}</span>{%- if section.settings.save_text != blank -%}<span style="color:#3D7A1F">{{ section.settings.save_text }}</span>{%- endif -%}</div>
+                <div class="opts" role="radiogroup" aria-label="{{ option.name }}" data-index="{{ forloop.index0 }}">
+                  {%- for value in option.values -%}
+                    {%- assign sub = '' -%}
+                    {%- for line in subs_map -%}{%- assign kv = line | strip | split: '=' -%}{%- if kv[0] == value -%}{%- assign sub = kv[1] -%}{%- endif -%}{%- endfor -%}
+                    <button type="button" class="opt{% if current.options[forloop.parentloop.index0] == value %} on{% endif %}" role="radio" aria-checked="{% if current.options[0] == value %}true{% else %}false{% endif %}" data-fw-opt="{{ forloop.parentloop.index0 }}" data-value="{{ value | escape }}" data-sub="{{ sub }}"><b>{{ value }}</b><span><span data-fw-opt-price></span>{% if sub != '' %} · {{ sub }}{% endif %}</span>{%- if value == section.settings.popular -%}<br><span class="pop">LE PLUS CHOISI</span>{%- endif -%}</button>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <div class="opt-label"><span>{{ option.name }}</span>{%- if option.name contains 'length' or option.name contains 'Longueur' -%}<a href="#guide" style="color:#B8521B;text-decoration:underline">Quelle longueur choisir ?</a>{%- endif -%}</div>
+                <div class="len-opts" role="radiogroup" aria-label="{{ option.name }}" data-index="{{ forloop.index0 }}">
+                  {%- for value in option.values -%}
+                    <button type="button" class="pill{% if current.options[forloop.parentloop.index0] == value %} on{% endif %}" role="radio" aria-checked="{% if current.options[forloop.parentloop.index0] == value %}true{% else %}false{% endif %}" data-fw-opt="{{ forloop.parentloop.index0 }}" data-value="{{ value | escape }}">{{ value }}</button>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endunless -%}
+        <div class="qty-row" style="margin-top:22px">
+          <div class="qty"><button type="button" aria-label="Diminuer la quantité" data-fw-q="-1">−</button><span data-fw-qty-label>1</span><button type="button" aria-label="Augmenter la quantité" data-fw-q="1">+</button></div>
+          <input type="hidden" name="quantity" value="1" data-fw-qty-input>
+          <button type="submit" class="btn orange" style="flex:1;justify-content:space-between" data-fw-submit{% unless current.available %} disabled{% endunless %}><span data-fw-submit-label>{% if current.available %}Ajouter au panier · {{ current.price | money }}{% else %}Épuisé{% endif %}</span><span class="ico">{% render 'fw-icon', name: 'bag', size: 18 %}</span></button>
+        </div>
+      </form>
+
+      {%- if section.settings.sp_title != blank -%}
+      <div class="sp2">
+        <span class="sp2-avs"><span style="background:#B8521B">J</span><span style="background:#4A2F1D">T</span><span style="background:#8A5A2B">C</span><span class="more">+2k</span></span>
+        <div class="sp2-txt"><b>{{ section.settings.sp_title }}</b><span>{{ section.settings.sp_text }}</span></div>
+        <span class="sp2-rate">{% render 'fw-stars', size: 'sm' %}<small>{{ section.settings.sp_rate }}</small></span>
+      </div>
+      {%- endif -%}
+      <div class="deliv"><span><i class="dot-live"></i>Livraison estimée <b data-fw-deliv="{{ section.settings.delivery_days }}">soon</b></span><b style="color:#3D7A1F">OFFERT</b></div>
+      {% render 'fw-pay', bordered: true, center: true, margin: 14 %}
+      <div class="trust3">
+        <div>{% render 'fw-icon', name: 'truck', size: 22 %}{{ section.settings.trust_1 }}</div>
+        <div>{% render 'fw-icon', name: 'lock', size: 22 %}{{ section.settings.trust_2 }}</div>
+        <div>{% render 'fw-icon', name: 'refresh', size: 22 %}{{ section.settings.trust_3 }}</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky-buy" data-fw-sticky>
+  <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%">
+    <div style="flex:1;min-width:0"><b style="display:block;font-size:14px" data-fw-sticky-title>{% if product.has_only_default_variant %}{{ card_title }}{% else %}{{ current.title | replace: ' / ', ' · ' }}{% endif %}</b><span style="font-weight:800;color:#3D7A1F" data-fw-sticky-price>{{ current.price | money }}</span> <s style="font-size:12px;color:#6B5646" data-fw-sticky-compare>{% if current.compare_at_price > current.price %}{{ current.compare_at_price | money }}{% endif %}</s></div>
+    <button type="button" class="btn orange btn-sm" style="padding:0 20px" data-fw-sticky-add>Ajouter</button>
+  </div>
+</div>
+
+{%- if section.settings.promo_show and cart.currency.iso_code == 'EUR' -%}
+<script>
+  (function () {
+    var box = document.querySelector('[data-fw-p30]');
+    var form = document.querySelector('[data-fw-pdp-form]');
+    var data = document.querySelector('[data-fw-variants]');
+    if (!box || !form || !data) return;
+    var variants = JSON.parse(data.textContent);
+    var min = Number(box.dataset.min) || 0;
+    var pct = Number(box.dataset.pct) || 0;
+    var bar = box.querySelector('[data-fw-p30-bar]');
+    var status = box.querySelector('[data-fw-p30-status]');
+    function money(cents) {
+      var fmt = (window.FW && window.FW.moneyFormat) || '';
+      var comma = !fmt || fmt.indexOf('comma') > -1;
+      var amount = (cents / 100).toFixed(2);
+      if (comma) amount = amount.replace('.', ',');
+      return fmt ? fmt.replace(/\{\{\s*[a-z_]+\s*\}\}/, amount) : amount + ' €';
+    }
+    function update() {
+      var id = Number(form.querySelector('[data-fw-variant-id]').value);
+      var qty = Number(form.querySelector('[data-fw-qty-input]').value) || 1;
+      var v = variants.filter(function (x) { return x.id === id; })[0] || variants[0];
+      if (!v || !min) return;
+      var total = v.price * qty;
+      var done = total >= min;
+      bar.style.width = Math.min(100, (total / min) * 100) + '%';
+      box.classList.toggle('is-done', done);
+      status.innerHTML = done
+        ? box.dataset.done.replace('{saving}', '<b>' + money(Math.round(total * pct / 100)) + '</b>')
+        : box.dataset.left.replace('{left}', '<b>' + money(min - total) + '</b>');
+    }
+    ['click', 'change', 'input'].forEach(function (ev) {
+      form.addEventListener(ev, function () { setTimeout(update, 60); });
+    });
+    update();
+  })();
+</script>
+{%- endif -%}
+
+<script type="application/json" data-fw-variants>
+  {%- capture vjson -%}[{%- for v in product.variants -%}{"id":{{ v.id }},"title":{{ v.title | json }},"options":{{ v.options | json }},"price":{{ v.price }},"compare":{{ v.compare_at_price | default: 0 }},"available":{{ v.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]{%- endcapture -%}{{ vjson }}
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    { "type": "text", "id": "badge_suffix", "label": "Image badge text", "default": "Offre de Noël" },
+    { "type": "text", "id": "unit_text", "label": "Price note", "default": "TTC · livraison offerte" },
+    { "type": "text", "id": "stock_text", "label": "Stock message", "default": "Plus que quelques unités en stock" },
+    { "type": "text", "id": "save_text", "label": "Quantity savings note", "default": "Jusqu'à 205 € d'économie" },
+    { "type": "text", "id": "popular", "label": "Most chosen option value", "default": "3 stères" },
+    { "type": "textarea", "id": "qty_subs", "label": "Quantity volumes (value=volume, one per line)", "default": "1 stère=0,66 m³\n3 stères=1,98 m³\n6 stères=3,96 m³" },
+    { "type": "text", "id": "sp_title", "label": "Social proof title", "default": "Le best-seller de l'hiver" },
+    { "type": "text", "id": "sp_text", "label": "Social proof text", "default": "Le bois préféré de nos clients pour poêles et inserts" },
+    { "type": "text", "id": "sp_rate", "label": "Social proof rating", "default": "4.9/5" },
+    { "type": "range", "id": "delivery_days", "label": "Delivery estimate (days)", "min": 1, "max": 21, "step": 1, "default": 7 },
+    { "type": "text", "id": "trust_1", "label": "Guarantee 1", "default": "Livraison offerte à domicile" },
+    { "type": "text", "id": "trust_2", "label": "Guarantee 2", "default": "Paiement 100 % sécurisé" },
+    { "type": "text", "id": "trust_3", "label": "Guarantee 3", "default": "Annulation sous 14 jours" },
+    { "type": "header", "content": "Encadré promo" },
+    { "type": "checkbox", "id": "promo_show", "label": "Afficher l'encadré promo", "default": true },
+    { "type": "text", "id": "promo_seal", "label": "Sceau : valeur", "default": "−30 %" },
+    { "type": "text", "id": "promo_seal_sub", "label": "Sceau : sous-titre", "default": "dès 200 €" },
+    { "type": "inline_richtext", "id": "promo_title", "label": "Titre", "default": "<em>−30 %</em> sur toute votre commande dès 200 €" },
+    { "type": "inline_richtext", "id": "promo_text", "label": "Texte", "default": "Remise appliquée automatiquement au panier, sans code. Bûches, granulés, accessoires : tout compte." },
+    { "type": "number", "id": "promo_min", "label": "Montant minimum (€) pour la jauge", "default": 200, "info": "Doit correspondre au minimum de la réduction automatique dans Shopify." },
+    { "type": "number", "id": "promo_percent", "label": "Pourcentage de remise (pour le calcul de l'économie)", "default": 30 },
+    { "type": "text", "id": "promo_left", "label": "Message avant le seuil", "default": "Avec cette sélection, plus que {left} pour débloquer −30 %.", "info": "{left} = montant restant" },
+    { "type": "text", "id": "promo_done", "label": "Message seuil atteint", "default": "Bravo, −30 % débloqués : vous économisez {saving} !", "info": "{saving} = économie réalisée" }
+  ],
+  "blocks": [
+    { "type": "tick", "name": "Checklist line", "settings": [
+      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Humidité : <b>< 15 %</b>", "info": "Use {Quantity} or {Log length} to show the selected option." },
+      { "type": "text", "id": "tag", "label": "Only for products tagged" } ] }
+  ]
+}
+{% endschema %}
