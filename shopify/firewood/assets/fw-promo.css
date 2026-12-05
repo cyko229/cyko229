@@ -48,3 +48,26 @@
 .hero-art .seal b{font-size:22px;letter-spacing:-.01em;margin:4px 0}
 .hero-art .seal small{font-size:9px;letter-spacing:.1em;display:block}
 @media (max-width:900px){.hero-art .seal b{font-size:16px}.hero-art .seal small{font-size:7.5px}}
+
+/* Popup −30 % : format compact, moins envahissant */
+.fw-p30-pop .modal{width:680px}
+.fw-p30-pop .modal-img{min-height:420px}
+.fw-p30-pop .fw-promo-body{padding:34px 32px}
+.fw-p30-pop .fw-promo-body p{font-size:14px;margin-bottom:14px!important}
+.fw-p30-pop .fw-p30-ticks{gap:6px;font-size:13px;margin-bottom:18px}
+.fw-p30-pop .fw-promo-seal{width:96px;height:96px;top:18px;left:18px}
+.fw-p30-pop .fw-promo-seal b{font-size:28px}
+.fw-p30-pop .fw-promo-seal small{font-size:8.5px}
+.fw-p30-pop .fw-nothanks{margin-top:10px}
+.fw-p30-pop .fw-promo-body>img{height:40px!important;margin-bottom:14px!important}
+@media (max-width:900px){
+  .fw-p30-pop .modal{width:calc(100vw - 32px);max-width:400px}
+  .fw-p30-pop .modal-img{min-height:150px;max-height:150px}
+  .fw-p30-pop .fw-promo-body{padding:24px 22px}
+  .fw-p30-pop .fw-modal .h-display{font-size:26px!important}
+  .fw-p30-pop .fw-p30-ticks{display:none}
+  .fw-p30-pop .fw-promo-body>img{display:none}
+  .fw-p30-pop .fw-promo-seal{width:74px;height:74px;top:12px;left:12px}
+  .fw-p30-pop .fw-promo-seal b{font-size:21px}
+  .fw-p30-pop .fw-promo-seal small{font-size:7px}
+}
