@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "promo_band": {
+      "type": "fw-promo-band",
+      "settings": {
+        "text": "<b>−30 %</b> sur toute la commande dès 200 € · remise automatique, sans code",
+        "cta": "J'en profite"
+      }
+    },
+    "header": {
+      "type": "fw-header",
+      "blocks": {
+        "announcement_1": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Découvrez nos bois de chauffage et combustibles"
+          }
+        },
+        "announcement_2": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Bois séché au séchoir · humidité < 15 %"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Une sélection de bois pour votre chauffage"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_1",
+        "announcement_2",
+        "announcement_3"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/fw-logo-firewood.png",
+        "menu": "firewood-main",
+        "highlight": "Noël",
+        "mobile_cta_label": "Découvrir nos bois",
+        "mobile_cta_link": "shopify://products/3-steres-de-buches-30cm-vrac-1-98m3-chene-hetre-charme",
+        "mega_image_1": "shopify://shop_images/fw-buches-empilees.jpg",
+        "mega_title_1": "Bûches de bois",
+        "mega_sub_1": "Pour poêles, inserts et cheminées",
+        "mega_link_1": "shopify://collections/buches-de-bois",
+        "mega_image_2": "shopify://shop_images/fw-noel-cadeaux.jpg",
+        "mega_title_2": "Sélection de Noël",
+        "mega_sub_2": "Bois et combustibles pour le chauffage",
+        "mega_link_2": "shopify://pages/noel"
+      }
+    }
+  },
+  "order": [
+    "promo_band",
+    "header"
+  ]
+}

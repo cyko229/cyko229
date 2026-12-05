@@ -1,0 +1,20 @@
+{{ 'fw-promo.css' | asset_url | stylesheet_tag }}
+{%- if settings.promo30_on and section.settings.text != blank -%}
+<a class="fw-pband" href="{{ section.settings.link | default: settings.shop_url | default: routes.all_products_collection_url }}">
+  {% render 'fw-icon', name: 'flame', size: 16 %}
+  <span>{{ section.settings.text }}</span>
+  {%- if section.settings.cta != blank -%}<span class="fw-pband-cta">{{ section.settings.cta }}{% render 'fw-icon', name: 'arrow', size: 14 %}</span>{%- endif -%}
+</a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Bande promo",
+  "settings": [
+    { "type": "paragraph", "content": "S'affiche quand la promo est activée dans Paramètres du thème > Promo −30 %." },
+    { "type": "inline_richtext", "id": "text", "label": "Texte", "default": "<b>−30 %</b> sur toute la commande dès 200 € · remise automatique, sans code" },
+    { "type": "text", "id": "cta", "label": "Lien (texte)", "default": "J'en profite" },
+    { "type": "url", "id": "link", "label": "Lien" }
+  ]
+}
+{% endschema %}

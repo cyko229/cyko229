@@ -1,0 +1,11 @@
+{%- comment -%} Bandeau promo (réglages : Paramètres du thème > Promo −30 %) {%- endcomment -%}
+{%- if settings.promo30_on -%}
+<div class="fw-braise">
+  <span class="fw-braise-ico" aria-hidden="true">{% render 'fw-icon', name: 'flame', size: 20 %}</span>
+  <div class="fw-braise-txt">
+    <strong>{{ settings.promo30_title }}</strong>
+    {%- if settings.promo30_text != blank -%}<span>{{ settings.promo30_text }}</span>{%- endif -%}
+  </div>
+  <span class="fw-braise-val">{{ settings.promo30_value }}</span>
+</div>
+{%- endif -%}

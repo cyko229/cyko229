@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "color_orange": "#B8521B",
+    "color_ink": "#170D07",
+    "color_brown": "#2A1A10",
+    "color_cream": "#F5ECE0",
+    "color_cream_2": "#EADCC8",
+    "color_tan": "#D7B38A",
+    "color_yellow": "#F2B23A",
+    "favicon": "shopify://shop_images/fw-logo-firewood.png",
+    "shop_url": "/collections/boutique",
+    "cart_gift_goal": 150,
+    "countdown_end": "2026-12-24T23:59:59",
+    "promo_enabled": true,
+    "promo_delay": 6,
+    "promo30_on": true,
+    "promo30_value": "−30 %",
+    "promo30_title": "Dès 200 € d'achat",
+    "promo30_text": "Remise automatique au panier · sans code",
+    "sections": {
+      "fw-cart-drawer": {
+        "type": "fw-cart-drawer",
+        "settings": {
+          "title": "Votre panier",
+          "shipping_label": "Options de livraison indiquées au paiement",
+          "upsell": "gants-de-cheminee-anti-chaleur-en-cuir",
+          "upsell_image": "shopify://shop_images/fw-bokeh-chaud.jpg",
+          "upsell_title": "Complétez votre équipement de chauffage",
+          "checkout_label": "Commander",
+          "empty_title": "Votre panier est vide",
+          "empty_text": "Parcourez la sélection Firerwood de bois de chauffage et de combustibles.",
+          "empty_link": ""
+        }
+      },
+      "fw-promo-popup": {
+        "type": "fw-promo-popup",
+        "settings": {
+          "image": "shopify://shop_images/7f65e81dd74446f334e8d252d6e7e6b1.jpg",
+          "logo": "shopify://shop_images/fw-logo-firewood.png",
+          "seal": "−30 %",
+          "seal_sub": "DÈS 200 €",
+          "eyebrow": "Offre d'hiver Firerwood",
+          "title": "[−30 %] sur toute votre commande",
+          "text": "Dès 200 € d'achat, la remise s'applique automatiquement au panier. Aucun code à saisir.",
+          "tick_1": "Bûches, granulés, accessoires : tout compte",
+          "tick_2": "Bois séché au séchoir, humidité < 15 %",
+          "tick_3": "Livraison offerte à domicile",
+          "button": "J'en profite",
+          "decline": "Plus tard"
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}

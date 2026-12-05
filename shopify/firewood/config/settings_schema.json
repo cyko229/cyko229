@@ -1,0 +1,153 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Firewood",
+    "theme_version": "1.0.0",
+    "theme_author": "Firewood",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_orange",
+        "label": "Brand orange",
+        "default": "#B8521B"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink",
+        "default": "#170D07"
+      },
+      {
+        "type": "color",
+        "id": "color_brown",
+        "label": "Brown",
+        "default": "#2A1A10"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream background",
+        "default": "#F5ECE0"
+      },
+      {
+        "type": "color",
+        "id": "color_cream_2",
+        "label": "Cream 2",
+        "default": "#EADCC8"
+      },
+      {
+        "type": "color",
+        "id": "color_tan",
+        "label": "Tan",
+        "default": "#D7B38A"
+      },
+      {
+        "type": "color",
+        "id": "color_yellow",
+        "label": "Yellow",
+        "default": "#F2B23A"
+      }
+    ]
+  },
+  {
+    "name": "General",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "shop_url",
+        "label": "Main shop link",
+        "default": "/collections/boutique"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "range",
+        "id": "cart_gift_goal",
+        "label": "Free gift goal",
+        "min": 50,
+        "max": 500,
+        "step": 10,
+        "unit": "€",
+        "default": 150
+      }
+    ]
+  },
+  {
+    "name": "Christmas",
+    "settings": [
+      {
+        "type": "text",
+        "id": "countdown_end",
+        "label": "Countdown end (YYYY-MM-DDTHH:MM:SS)",
+        "default": "2026-12-24T23:59:59"
+      }
+    ]
+  },
+  {
+    "name": "Welcome popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "promo_enabled",
+        "label": "Show welcome popup",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "promo_delay",
+        "label": "Delay",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "unit": "s",
+        "default": 6
+      }
+    ]
+  },
+  {
+    "name": "Promo −30 %",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Bandeau affiché sur les fiches produit et bande en haut du site. La remise elle-même se gère dans Shopify > Réductions."
+      },
+      {
+        "type": "checkbox",
+        "id": "promo30_on",
+        "label": "Afficher la promo sur le site",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "promo30_value",
+        "label": "Remise affichée",
+        "default": "−30 %"
+      },
+      {
+        "type": "text",
+        "id": "promo30_title",
+        "label": "Titre du bandeau produit",
+        "default": "Dès 200 € d'achat"
+      },
+      {
+        "type": "text",
+        "id": "promo30_text",
+        "label": "Sous-titre du bandeau produit",
+        "default": "Remise automatique au panier · sans code"
+      }
+    ]
+  }
+]
