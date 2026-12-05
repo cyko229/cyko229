@@ -42,3 +42,9 @@
 .fw-pbn-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fw-pbn-img::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#2A1A10 0%,rgba(42,26,16,0) 40%)}
 @media (max-width:900px){.fw-pbn{grid-template-columns:minmax(0,1fr);border-radius:28px}.fw-pbn-img{min-height:260px;order:-1}.fw-pbn-img::before{background:linear-gradient(0deg,#170D07 0%,rgba(23,13,7,0) 45%)}.fw-pbn-txt{padding:8px 24px 32px}}
+
+/* Macaron du hero : texte long (ex. CHAUFFAGE) contenu dans le cercle */
+.hero-art .seal>div{padding:0 12px;max-width:100%}
+.hero-art .seal b{font-size:22px;letter-spacing:-.01em;margin:4px 0}
+.hero-art .seal small{font-size:9px;letter-spacing:.1em;display:block}
+@media (max-width:900px){.hero-art .seal b{font-size:16px}.hero-art .seal small{font-size:7.5px}}

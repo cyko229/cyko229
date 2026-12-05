@@ -1,7 +1,7 @@
 <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{{ routes.root_url }}">Accueil</a>/<b>Panier</b></nav>
   <section style="padding:24px 0 100px">
-    <h1 class="h-display h-lg" style="margin:0 0 28px">Votre <span class="mark">cart</span></h1>
+    <h1 class="h-display h-lg" style="margin:0 0 28px">Votre <span class="mark">panier</span></h1>
     {%- if cart.item_count > 0 -%}
     <form action="{{ routes.cart_url }}" method="post" class="fw-cart-page">
       <div class="fw-cart-lines">
