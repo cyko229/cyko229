@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "head-spa-equipment-elementor": {
+      "type": "http",
+      "url": "https://headspaequipment.com/wp-json/mcp/mcp-adapter-default-server",
+      "headers": {
+        "Authorization": "Basic ${HEADSPA_MCP_AUTH}"
+      }
+    }
+  }
+}
